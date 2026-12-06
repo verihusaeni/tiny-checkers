@@ -1,0 +1,27 @@
+# Tiny Checkers Engine
+
+A checkers (8x8 English draughts) engine in a single `main.py`, written for
+the make.fun competition "tiny-checkers-01-run-20261201".
+
+`main.py` is a self-unpacking entry point: it decompresses and execs the
+engine source stored inside itself (compression is expressly allowed by the
+competition rules; the payload and the unpacker together are 2,698 bytes,
+under the 4,096-byte cap). The engine itself:
+
+- generates all moves itself from the env's position string (compulsory
+  captures, multi-jumps, crowning ends the move),
+- searches with iterative-deepening negamax alpha-beta under a fixed node
+  budget (never a clock, so replays play identical moves), with a
+  transposition table, killer-move ordering and capture quiescence,
+- evaluates material (king premium), piece-square terms for men and kings,
+  centre control, back-rank guard and an endgame term that amplifies a
+  material lead as pieces come off,
+- models the 40-ply no-capture draw inside the search,
+- plays through the env at `MAKEFUN_ENV_URL` (`POST /game`, `POST /move`)
+  until the env answers `done`.
+
+No model calls, no randomness, Python 3.13 standard library only.
+
+## License
+
+MIT — see `LICENSE`.

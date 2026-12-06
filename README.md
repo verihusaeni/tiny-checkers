@@ -5,7 +5,7 @@ the make.fun competition "tiny-checkers-01-run-20261201".
 
 `main.py` is a self-unpacking entry point: it decompresses and execs the
 engine source stored inside itself (compression is expressly allowed by the
-competition rules; the payload and the unpacker together are 2,698 bytes,
+competition rules; the payload and the unpacker together are 2,699 bytes,
 under the 4,096-byte cap). The engine itself:
 
 - generates all moves itself from the env's position string (compulsory
